@@ -1,0 +1,32 @@
+.loan-results,
+.re-tax-results {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+  min-width: 0;
+}
+
+.real-estate-result-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #d5e4ff;
+}
+
+.real-estate-result-meta p {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  color: #7e8a9e;
+  font-size: 12px;
+}
+
+.real-estate-result-meta b {
+  color: var(--tool-text);
+  font-size: 16px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}

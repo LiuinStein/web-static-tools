@@ -135,13 +135,15 @@ export default function LoanCalculator() {
           { value: 'resale', label: '二手房' }, { value: 'new', label: '新房' },
         ]} />
         <div className="tool-fields loan-fields">
-          {amountField('合同成交价（元）', purchasePrice, setPurchasePrice, next => setPurchasePrice(scaleTenThousand(next)), true)}
-          <label className="tool-field loan-field">
-            <span>本次购房后家庭住房套数</span>
-            <Select aria-label="本次购房后家庭住房套数" value={homeCount} onChange={event => setHomeCount(event.target.value as HomeCount)}>
-              <option value="first">首套</option><option value="second">二套</option><option value="other">三套及以上</option>
-            </Select>
-          </label>
+          <div className="loan-primary-fields">
+            {amountField('合同成交价（元）', purchasePrice, setPurchasePrice, next => setPurchasePrice(scaleTenThousand(next)))}
+            <label className="tool-field loan-field">
+              <span>本次购房后家庭住房套数</span>
+              <Select aria-label="本次购房后家庭住房套数" value={homeCount} onChange={event => setHomeCount(event.target.value as HomeCount)}>
+                <option value="first">首套</option><option value="second">二套</option><option value="other">三套及以上</option>
+              </Select>
+            </label>
+          </div>
           <label className="tool-field loan-field loan-field-wide">
             <span>贷款方式</span>
             <SegmentedControl<LoanMode>
@@ -259,8 +261,10 @@ export default function LoanCalculator() {
         <div className="salary-total">
           <span>{repaymentMode === 'equalPrincipalAndInterest' ? '每月还款（等额本息）' : '首月还款（等额本金）'}</span>
           <strong>{money(result.valid ? result.monthlyPayment : 0)}</strong>
-          <div className="loan-result-meta">
+          <div className="real-estate-result-meta loan-result-meta">
             <p><span>贷款总额</span><b>{money(result.valid ? result.loanAmount : 0)}</b></p>
+            <p><span>首付</span><b>{money(result.valid ? result.downPayment : 0)}</b></p>
+            <p><span>利息总额</span><b>{money(result.valid ? result.interest : 0)}</b></p>
             {repaymentMode === 'equalPrincipal' && result.valid && <p><span>以后每月递减</span><b>{money(result.monthlyDecrease)}</b></p>}
           </div>
         </div>

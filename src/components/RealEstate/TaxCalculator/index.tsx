@@ -98,15 +98,18 @@ export default function TaxCalculator() {
         </div>
       </section>
       <section className="re-tax-results salary-results" aria-live="polite">
-        <div className="re-tax-summary salary-total">
-          <div className="re-tax-total"><span>预计税费合计</span><strong>{money(total)}</strong></div>
-          <div className="re-tax-side-total"><span>买方承担</span><strong>{money(buyersTotal)}</strong></div>
-          {homeType === 'resale' && <div className="re-tax-side-total"><span>卖方承担</span><strong>{money(sellersTotal)}</strong></div>}
+        <div className="salary-total">
+          <span>预计税费合计</span>
+          <strong>{money(total)}</strong>
+          <div className="real-estate-result-meta">
+            <p><span>买方承担</span><b>{money(buyersTotal)}</b></p>
+            {homeType === 'resale' && <p><span>卖方承担</span><b>{money(sellersTotal)}</b></p>}
+          </div>
         </div>
         <div className="re-tax-detail-panel salary-panel">
           <h2>02　税费明细</h2>
-          <div className="re-tax-table-wrap"><table><thead><tr><th>税种</th><th>承担方</th><th>估算口径</th><th>金额</th></tr></thead>
-            <tbody>{taxes.map(tax => <tr key={tax.name}><th>{tax.name}</th><td>{tax.payer}</td><td>{tax.rate}</td><td>{money(tax.amount)}</td></tr>)}</tbody>
+          <div className="re-tax-table-wrap"><table><colgroup><col /><col /><col /><col /></colgroup><thead><tr><th>税种</th><th>承担方</th><th>估算口径</th><th>金额</th></tr></thead>
+            <tbody>{taxes.map(tax => <tr key={`${tax.name}-${tax.payer}`}><th>{tax.name}</th><td>{tax.payer}</td><td>{tax.rate}</td><td>{money(tax.amount)}</td></tr>)}</tbody>
             <tfoot><tr><th colSpan={3}>契税参考税率</th><td>{(rate * 100).toFixed(rate * 100 % 1 ? 1 : 0)}%</td></tr></tfoot>
           </table></div>
           <details className="re-tax-policy"><summary>政策口径与估算说明</summary>
