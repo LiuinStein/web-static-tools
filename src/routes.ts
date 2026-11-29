@@ -14,6 +14,7 @@ const TradingJournal = lazy(() => import('@/pages/TradingJournal'));
 const MonthlyReview = lazy(() => import('@/pages/MonthlyReview'));
 const RealEstateTools = lazy(() => import('@/pages/RealEstateTools'));
 const RealEstateLoanTools = lazy(() => import('@/pages/RealEstateLoanTools'));
+const RealEstateInvestmentTools = lazy(() => import('@/pages/RealEstateInvestmentTools'));
 
 const routerConfig: IRouterConfig[] = [
   {
@@ -36,6 +37,7 @@ const routerConfig: IRouterConfig[] = [
       },
       { path: '/real-estate/tax', component: RealEstateTools },
       { path: '/real-estate/loan', component: RealEstateLoanTools },
+      { path: '/real-estate/investment', component: RealEstateInvestmentTools },
       {
         path: '/common',
         component: CommonTools,

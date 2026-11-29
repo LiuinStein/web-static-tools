@@ -67,6 +67,7 @@ const asideMenuConfig = [
     children: [
       { name: '税费计算器', path: '/real-estate/tax' },
       { name: '贷款计算器', path: '/real-estate/loan' },
+      { name: '投资计算器', path: '/real-estate/investment' },
     ]
   },
 ];

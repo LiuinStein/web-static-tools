@@ -1,0 +1,194 @@
+@import "../../ToolPage/style.css";
+@import "../results.css";
+
+main.re-investment-calculator {
+  min-width: 0;
+  color: #25344c;
+}
+.re-investment-calculator .salary-notice {
+  background: #f0f6ff;
+  padding: 12px 16px;
+  border-radius: 7px;
+  color: #60738e;
+  margin-bottom: 18px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.re-investment-calculator .re-investment-layout {
+  align-items: stretch;
+}
+.re-investment-input-panel {
+  min-width: 0;
+}
+.re-investment-form {
+  margin-top: 18px;
+}
+.re-investment-field {
+  min-width: 0;
+}
+.re-investment-field-wide {
+  grid-column: 1/-1;
+}
+.re-investment-seller-options {
+  display: grid;
+  grid-column: 1/-1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  min-width: 0;
+}
+.re-investment-derived-price {
+  grid-column: 1/-1;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 7px;
+  background: #f6f8fb;
+  color: #778499;
+  font-size: 13px;
+}
+.re-investment-derived-price strong {
+  color: #35455e;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.re-investment-results {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+  min-width: 0;
+}
+.re-investment-result-meta {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.re-investment-detail-panel {
+  margin: 0;
+}
+.re-investment-detail-panel h3 {
+  margin: 20px 0 8px;
+  color: #35455e;
+  font-size: 14px;
+  font-weight: 600;
+}
+.re-investment-breakdown .salary-line {
+  align-items: baseline;
+}
+.re-investment-breakdown .salary-line b {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.re-investment-breakdown .re-investment-subtotal {
+  color: #35455e;
+  border-bottom-color: #dfe7f1;
+}
+.re-investment-breakdown .re-investment-subtotal span {
+  color: #53657d;
+}
+.re-investment-chart {
+  min-width: 0;
+  padding: 18px 0 8px;
+  border-bottom: 1px solid #e8edf4;
+}
+.re-investment-chart h3 {
+  margin: 0 0 6px;
+}
+.re-investment-chart-note {
+  margin: 0 0 10px;
+  color: #8491a5;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.re-investment-chart-scroll {
+  width: 100%;
+  min-width: 0;
+}
+.re-investment-chart svg {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  overflow: visible;
+}
+.re-investment-chart-grid {
+  stroke: #e9eef5;
+  stroke-width: 1;
+}
+.re-investment-chart-axis {
+  stroke: #b7c3d3;
+  stroke-width: 1;
+}
+.re-investment-chart-line {
+  fill: none;
+  stroke: #3577eb;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.re-investment-chart-cursor {
+  stroke: #91afe4;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+.re-investment-chart-point {
+  fill: #fff;
+  stroke: #3577eb;
+  stroke-width: 2.5;
+}
+.re-investment-chart-label {
+  fill: #7e8a9e;
+  font-size: 11px;
+}
+.re-investment-chart-axis-title {
+  fill: #738198;
+  font-size: 11px;
+}
+.re-investment-chart-slider {
+  display: grid;
+  grid-template-columns: auto minmax(80px, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  color: #738198;
+  font-size: 12px;
+}
+.re-investment-calculator input[type=range] {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  accent-color: #3577eb;
+}
+.re-investment-chart-slider output {
+  color: #35455e;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.re-investment-chart-selected {
+  margin: 10px 0 0;
+  color: #738198;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.re-investment-chart-selected strong {
+  color: #3577eb;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.re-investment-error {
+  margin: 16px 0 0;
+  color: #b83c3c;
+  font-size: 12px;
+  line-height: 1.8;
+}
+@media (max-width: 1050px) {
+  .re-investment-calculator .re-investment-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .re-investment-seller-options {
+    grid-template-columns: 1fr;
+  }
+  .re-investment-chart-slider {
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+  .re-investment-chart-slider span { grid-column: 1/-1; }
+}

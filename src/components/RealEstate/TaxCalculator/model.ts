@@ -11,6 +11,8 @@ export interface TaxInputs {
   originalPrice: number;
   stampRelief: boolean;
   includeBrokerage: boolean;
+  brokeragePrice?: number;
+  brokerageBasis?: 'deal' | 'deed';
 }
 
 export interface TaxItem {
@@ -47,8 +49,10 @@ export function calculatePropertyTaxes(input: TaxInputs): TaxItem[] {
   }
   taxes.push({ name: '印花税', payer: '买卖双方', rate: input.stampRelief ? '个人住房暂免' : '住房买卖合同暂免', amount: 0 });
   if (input.includeBrokerage) {
-    taxes.push({ name: '中介费', payer: '买方', rate: '成交价 × 1%', amount: input.price * 0.01 });
-    taxes.push({ name: '中介费', payer: '卖方', rate: '成交价 × 1%', amount: input.price * 0.01 });
+    const brokeragePrice = input.brokeragePrice ?? input.price;
+    const brokerageLabel = input.brokerageBasis === 'deed' ? '网签价' : '成交价';
+    taxes.push({ name: '中介费', payer: '买方', rate: `${brokerageLabel} × 1%`, amount: brokeragePrice * 0.01 });
+    taxes.push({ name: '中介费', payer: '卖方', rate: `${brokerageLabel} × 1%`, amount: brokeragePrice * 0.01 });
   }
   return taxes;
 }
