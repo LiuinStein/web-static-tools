@@ -1,0 +1,9 @@
+.dc-result {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  line-height: 1.8;
+}
+
+.dc-profit-positive { color: #27835a; }
+.dc-profit-negative { color: #ac5353; }

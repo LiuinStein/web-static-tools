@@ -1,24 +1,9 @@
 import * as React from 'react';
 import { Card, Form } from '@alifd/next';
-import Decimal from 'decimal.js';
 import AmountInput from '@/pages/MonthlyReview/AmountInput';
 import { rawAmount } from '@/pages/MonthlyReview/amount';
-
-export function calculateDilutedCost(values: string[]) {
-    if (values.some(value => !value.trim())) return { message: '请填写全部四项数据。' };
-    if (values.some(value => !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(value.trim()))) {
-        return { message: '请输入有效数字。' };
-    }
-    const [cost, shares, tradeCost, tradeShares] = values.map(value => new Decimal(value));
-    if (cost.isNegative() || tradeCost.isNegative() || shares.isNegative()) {
-        return { message: '当前成本、当前份额和调仓成本不能为负数。' };
-    }
-    const totalShares = shares.plus(tradeShares);
-    if (totalShares.isNegative()) return { message: '卖出份额不能超过当前份额。' };
-    if (totalShares.isZero()) return { message: '调仓后份额为 0，无剩余持仓，无法计算摊薄成本。' };
-    const dilutedCost = cost.times(shares).plus(tradeCost.times(tradeShares)).div(totalShares);
-    return { cost: dilutedCost.toFixed(4), shares: totalShares.toString(), message: '' };
-}
+import { calculateDilutedCost } from './model';
+import './style.css';
 
 function selectAmount(event: React.SyntheticEvent<HTMLInputElement>) {
     const input = event.currentTarget;
@@ -40,6 +25,7 @@ export default function DilutedCostCalculator() {
                 {labels.map((label, index) => <Form.Item key={label} colSpan={6} label={label}>
                     <AmountInput
                         appearance="fusion"
+                        preserveFraction
                         aria-label={label}
                         value={values[index]}
                         placeholder={index === 3 ? '正数买入，负数卖出' : '请输入' + label}
@@ -52,8 +38,17 @@ export default function DilutedCostCalculator() {
                     />
                 </Form.Item>)}
                 <Form.Item colSpan={12}>
-                    <output aria-live="polite">
-                        {result.message || <>调仓后摊薄成本：<strong>{result.cost}</strong>　调仓后总份额：{result.shares}</>}
+                    <output className="dc-result" aria-live="polite">
+                        {result.message || <>
+                            <span>调仓后摊薄成本：<strong>{result.cost}</strong></span>
+                            <span>调仓后总份额：{result.shares}</span>
+                            <span>当前盈亏：<strong className={result.currentProfit && result.currentProfit.isPositive() ? 'dc-profit-positive' : result.currentProfit && result.currentProfit.isNegative() ? 'dc-profit-negative' : ''}>
+                                {result.currentProfit ? `${result.currentProfit.isPositive() ? '+' : ''}${result.currentProfit.toFixed(2)}%` : '—'}
+                            </strong></span>
+                            <span>调仓后盈亏：<strong className={result.adjustedProfit && result.adjustedProfit.isPositive() ? 'dc-profit-positive' : result.adjustedProfit && result.adjustedProfit.isNegative() ? 'dc-profit-negative' : ''}>
+                                {result.adjustedProfit ? `${result.adjustedProfit.isPositive() ? '+' : ''}${result.adjustedProfit.toFixed(2)}%` : '—'}
+                            </strong></span>
+                        </>}
                     </output>
                 </Form.Item>
             </Form>

@@ -4,10 +4,11 @@ import { formatAmount, formatFixedAmount, rawAmount } from './amount';
 
 interface AmountInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   appearance?: 'native' | 'fusion';
+  preserveFraction?: boolean;
 }
 
 // Preserve intermediate text such as "1." while the parent updates numeric calculations.
-export default function AmountInput({ value, onFocus, onBlur, onChange, onClick, onKeyDown, appearance = 'native', ...props }: AmountInputProps) {
+export default function AmountInput({ value, onFocus, onBlur, onChange, onClick, onKeyDown, appearance = 'native', preserveFraction = false, ...props }: AmountInputProps) {
   const [editing, setEditing] = useState(false);
   const [text, setText] = useState('');
   useEffect(() => {
@@ -17,7 +18,7 @@ export default function AmountInput({ value, onFocus, onBlur, onChange, onClick,
     }
   }, [value]);
   const field = <input {...props} type="text" inputMode="decimal" onClick={onClick}
-    value={editing ? text : formatFixedAmount(String(value ?? ''))}
+    value={editing ? text : preserveFraction ? formatAmount(String(value ?? '')) : formatFixedAmount(String(value ?? ''))}
     onFocus={event => { const formatted = formatAmount(String(value ?? '')); event.currentTarget.value = formatted; setText(formatted); setEditing(true); onFocus?.(event); }}
     onBlur={event => { setEditing(false); onBlur?.(event); }}
     onKeyDown={event => {
